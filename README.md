@@ -163,6 +163,10 @@ swift test
 
 Coverage includes session state transitions and sorting, approval protocol encoding, risk classification, process/TTY/terminal parsing, and idempotent hook install/uninstall.
 
+## Website
+
+The showcase site lives in [`website/`](website/). It is a Next.js App Router app. On Vercel, set **Root Directory** to `website`.
+
 ## Notes
 
 Lookout is unsandboxed so it can inspect processes, read agent state directories, listen on a local socket, and focus terminal windows. The first jump to Terminal.app or iTerm2 may ask for Automation permission.
