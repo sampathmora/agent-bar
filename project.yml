@@ -1,0 +1,92 @@
+name: Lookout
+options:
+  bundleIdPrefix: app.lookout
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGNING_ALLOWED: YES
+    ENABLE_HARDENED_RUNTIME: NO
+targets:
+  LookoutCore:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Sources/LookoutCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lookout.LookoutCore
+        PRODUCT_NAME: LookoutCore
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        DEFINES_MODULE: YES
+        MACH_O_TYPE: staticlib
+  Lookout:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/Lookout
+        excludes:
+          - Info.plist
+    info:
+      path: Sources/Lookout/Info.plist
+      properties:
+        CFBundleDisplayName: Lookout
+        LSUIElement: true
+        LSMinimumSystemVersion: "14.0"
+        NSAppleEventsUsageDescription: Lookout focuses the terminal window that is hosting an AI coding agent so you can jump straight to a waiting session.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lookout.Lookout
+        PRODUCT_NAME: Lookout
+        INFOPLIST_FILE: Sources/Lookout/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        COMBINE_HIDPI_IMAGES: YES
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+    dependencies:
+      - target: LookoutCore
+      - target: agent-bridge
+      - sdk: SwiftUI.framework
+      - sdk: AppKit.framework
+      - sdk: UserNotifications.framework
+      - sdk: ServiceManagement.framework
+    postbuildScripts:
+      - name: Embed agent-bridge
+        basedOnDependencyAnalysis: false
+        script: |
+          mkdir -p "${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/MacOS"
+          cp "${BUILT_PRODUCTS_DIR}/agent-bridge" "${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/MacOS/agent-bridge"
+    scheme:
+      testTargets:
+        - LookoutCoreTests
+  agent-bridge:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Sources/AgentBridge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lookout.agent-bridge
+        PRODUCT_NAME: agent-bridge
+        SKIP_INSTALL: YES
+    dependencies:
+      - target: LookoutCore
+  LookoutCoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/LookoutCoreTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lookout.LookoutCoreTests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: LookoutCore
+    scheme:
+      testTargets:
+        - LookoutCoreTests

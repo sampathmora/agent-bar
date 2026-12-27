@@ -1,0 +1,32 @@
+# Swift / Xcode
+.build/
+.swiftpm/
+DerivedData/
+DerivedData
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# XcodeGen output is generated locally
+Lookout.xcodeproj/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# App packaging
+dist/
+*.app/
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*~
