@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07080c;
+  --foreground: #f4f1ea;
+  --muted: #a39e94;
+  --line: rgba(255, 255, 255, 0.08);
+  --glass: rgba(18, 20, 28, 0.72);
+  --claude: #d97847;
+  --codex: #299e8f;
+  --copilot: #736bdb;
+  --amber: #f5a524;
+  --safe: #9aa3b2;
+  --write: #f5a524;
+  --shell: #ef6b6b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-claude: var(--claude);
+  --color-codex: var(--codex);
+  --color-copilot: var(--copilot);
+  --color-amber: var(--amber);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(217, 120, 71, 0.16), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(115, 107, 219, 0.14), transparent 50%),
+    radial-gradient(800px 500px at 50% 100%, rgba(41, 158, 143, 0.1), transparent 55%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(245, 165, 36, 0.28);
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 24px 80px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(22px);
+}
+
+.hairline {
+  border-color: var(--line);
+}
